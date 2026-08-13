@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Clara — Pizzeria au feu de bois, Paris 17e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1b1512;
+    --charcoal-2:#241c17;
+    --charcoal-3:#2e241d;
+    --parchment:#f4ecd8;
+    --parchment-2:#fbf6ea;
+    --tomato:#c2361d;
+    --tomato-dark:#8f2513;
+    --ember:#e8a33d;
+    --olive:#5c6b3f;
+    --cream:#fdf8ef;
+    --ink:#2a1f17;
+    --line: rgba(244,236,216,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'Space Mono', monospace;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  ::selection{background:var(--tomato); color:var(--cream);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(27,21,18,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.35rem;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .brand .dot{color:var(--tomato); font-size:1.6rem; line-height:0;}
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:0.92rem;
+    letter-spacing:0.02em;
+  }
+  .nav-links a{
+    position:relative;
+    opacity:0.85;
+    transition:opacity .2s;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:1px;
+    background:var(--ember);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; gap:10px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    border-radius:2px;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    border:1px solid transparent;
+    transition:transform .18s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:focus-visible{outline:2px solid var(--ember); outline-offset:2px;}
+  .btn-solid{background:var(--tomato); color:var(--cream);}
+  .btn-solid:hover{background:var(--tomato-dark);}
+  .btn-line{border-color:var(--line); color:var(--cream);}
+  .btn-line:hover{border-color:var(--cream);}
+
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px;}
+  .burger span{width:22px; height:2px; background:var(--cream);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:90px;
+    overflow:hidden;
+  }
+  .ember-glow{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 700px 500px at 78% 30%, rgba(232,163,61,0.22), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 15% 85%, rgba(194,54,29,0.18), transparent 65%);
+    animation:flicker 7s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:1;}
+    45%{opacity:0.85;}
+    50%{opacity:1;}
+    75%{opacity:0.92;}
+  }
+  .hero-grid{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.2fr 0.9fr;
+    gap:48px;
+    align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ember);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--ember);}
+
+  .hero h1{
+    font-size:clamp(3.4rem, 8vw, 6.4rem);
+    line-height:0.92;
+    color:var(--parchment-2);
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--tomato);
+  }
+  .hero p.lede{
+    margin-top:26px;
+    max-width:440px;
+    font-size:1.08rem;
+    color:rgba(253,248,239,0.78);
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .hero-meta{
+    margin-top:44px;
+    display:flex;
+    gap:28px;
+    align-items:center;
+  }
+  .stars{color:var(--ember); font-size:1.1rem; letter-spacing:2px;}
+  .rating-num{font-family:'Fraunces',serif; font-weight:600; font-size:1.4rem;}
+  .rating-sub{font-size:0.82rem; color:rgba(253,248,239,0.6);}
+
+  /* stamp */
+  .stamp{
+    position:relative;
+    justify-self:end;
+  }
+  .ticket{
+    background:var(--parchment);
+    color:var(--ink);
+    width:290px;
+    margin-left:auto;
+    padding:26px 24px 30px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.04);
+    transform:rotate(2deg);
+  }
+  .ticket::before, .ticket::after{
+    content:'';
+    position:absolute;
+    left:0; right:0;
+    height:12px;
+    background:
+      radial-gradient(circle at 6px 6px, var(--charcoal) 6px, transparent 6.5px) repeat-x;
+    background-size:16px 12px;
+  }
+  .ticket::before{top:-6px;}
+  .ticket::after{bottom:-6px; transform:rotate(180deg);}
+  .ticket-head{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    border-bottom:1px dashed rgba(42,31,23,0.35);
+    padding-bottom:12px;
+    margin-bottom:14px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .stamp-mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:2.5px solid var(--tomato);
+    color:var(--tomato);
+    border-radius:50%;
+    width:104px; height:104px;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    transform:rotate(-9deg);
+    margin:8px auto 16px;
+    opacity:0.92;
+    text-align:center;
+    line-height:1.3;
+  }
+  .stamp-mark.closed{border-color:#8a8478; color:#8a8478;}
+  .ticket-line{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    padding:5px 0;
+    color:rgba(42,31,23,0.75);
+  }
+  .ticket-foot{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed rgba(42,31,23,0.35);
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    text-align:center;
+    letter-spacing:0.08em;
+    color:rgba(42,31,23,0.6);
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:28px; left:28px;
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:rgba(253,248,239,0.45);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .scroll-cue .l{width:36px; height:1px; background:rgba(253,248,239,0.3);}
+
+  /* ===== TORN DIVIDER ===== */
+  .tear{
+    height:26px;
+    width:100%;
+    background:var(--charcoal);
+  }
+  .tear svg{display:block; width:100%; height:26px;}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:120px 0;}
+  .section-head{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    align-items:end;
+    gap:24px;
+    margin-bottom:56px;
+  }
+  .section-num{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    color:var(--tomato);
+    letter-spacing:0.1em;
+  }
+  .section-head h2{
+    font-size:clamp(2.2rem, 4vw, 3.2rem);
+    color:var(--parchment-2);
+  }
+  .section-head .rule{
+    height:1px;
+    background:var(--line);
+    margin-bottom:14px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{background:var(--charcoal-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+    align-items:start;
+  }
+  .about-figure{
+    aspect-ratio:4/5;
+    background:
+      linear-gradient(160deg, rgba(232,163,61,0.14), transparent 60%),
+      var(--charcoal-3);
+    border:1px solid var(--line);
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:26px;
+  }
+  .about-figure .cap{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    color:rgba(253,248,239,0.55);
+    letter-spacing:0.05em;
+  }
+  .oven-icon{
+    position:absolute; top:32px; left:26px;
+    width:54px; height:54px;
+    opacity:0.85;
+  }
+  .about-copy p{
+    color:rgba(253,248,239,0.8);
+    margin-bottom:20px;
+    max-width:52ch;
+  }
+  .about-copy p:first-of-type{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.35rem;
+    color:var(--parchment-2);
+    line-height:1.45;
+  }
+  .facts{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(3, auto);
+    gap:36px;
+  }
+  .fact b{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:1.8rem;
+    color:var(--ember);
+  }
+  .fact span{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:rgba(253,248,239,0.55);
+  }
+
+  /* ===== MENU ===== */
+  .menu-intro{
+    max-width:60ch;
+    color:rgba(253,248,239,0.72);
+    margin-top:-32px;
+    margin-bottom:56px;
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 60px;
+  }
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    padding:22px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .menu-item .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--parchment-2);
+  }
+  .menu-item .desc{
+    font-size:0.88rem;
+    color:rgba(253,248,239,0.6);
+    margin-top:6px;
+    max-width:34ch;
+  }
+  .menu-item .price{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    color:var(--ember);
+    white-space:nowrap;
+    font-size:1.02rem;
+  }
+  .menu-tag{
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--olive);
+    border:1px solid rgba(92,107,63,0.5);
+    padding:2px 7px;
+    border-radius:20px;
+    margin-top:8px;
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews{background:var(--charcoal-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .reviews-top{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    margin-bottom:8px;
+  }
+  .big-rating{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:4.4rem;
+    color:var(--parchment-2);
+    line-height:1;
+  }
+  .reviews-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+    margin-top:50px;
+  }
+  .review-card{
+    background:var(--charcoal-3);
+    border:1px solid var(--line);
+    padding:28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .review-card .stars{font-size:0.85rem;}
+  .review-card p{
+    color:rgba(253,248,239,0.82);
+    font-size:0.95rem;
+    flex:1;
+  }
+  .review-who{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    color:rgba(253,248,239,0.5);
+    letter-spacing:0.04em;
+    padding-top:12px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ===== HOURS / CONTACT ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  table.hours{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'Space Mono', monospace;
+    font-size:0.92rem;
+  }
+  table.hours tr{border-bottom:1px solid var(--line);}
+  table.hours td{padding:14px 4px; vertical-align:top;}
+  table.hours td:first-child{
+    color:var(--parchment-2);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    width:38%;
+  }
+  table.hours td:last-child{
+    color:rgba(253,248,239,0.72);
+    text-align:right;
+  }
+  tr.today td{color:var(--ember) !important;}
+  tr.closed td:last-child{color:var(--tomato); font-style:italic;}
+
+  .status-line{
+    margin-top:26px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+  }
+  .pulse{width:9px; height:9px; border-radius:50%; background:var(--olive); animation:pulse 2s infinite;}
+  .pulse.off{background:#8a4a40; animation:none;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(92,107,63,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(92,107,63,0);}
+    100%{box-shadow:0 0 0 0 rgba(92,107,63,0);}
+  }
+
+  .contact-card{
+    background:var(--charcoal-2);
+    border:1px solid var(--line);
+  }
+  .map-frame{
+    width:100%; height:280px; border:0; display:block;
+    filter:grayscale(0.35) contrast(1.05);
+  }
+  .contact-details{padding:28px;}
+  .contact-row{
+    display:flex;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    align-items:flex-start;
+  }
+  .contact-row:last-of-type{border-bottom:none;}
+  .contact-row .ic{
+    width:20px; flex-shrink:0; opacity:0.8; margin-top:3px;
+  }
+  .contact-row a, .contact-row span.val{
+    font-size:0.95rem;
+    color:var(--parchment-2);
+  }
+  .contact-row .lbl{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:rgba(253,248,239,0.45);
+    margin-bottom:3px;
+  }
+  .contact-actions{
+    display:flex; gap:12px; padding:22px 28px 28px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:56px 0 34px;
+    border-top:1px solid var(--line);
+  }
+  .foot-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:30px;
+  }
+  .foot-brand{font-family:'Fraunces', serif; font-size:1.3rem; font-weight:700;}
+  .foot-copy{
+    font-size:0.85rem;
+    color:rgba(253,248,239,0.5);
+    margin-top:10px;
+    max-width:36ch;
+  }
+  .foot-links{display:flex; gap:22px; font-size:0.85rem;}
+  .foot-links a{opacity:0.7; transition:opacity .2s;}
+  .foot-links a:hover{opacity:1;}
+  .foot-social{display:flex; gap:14px;}
+  .foot-social a{
+    width:36px; height:36px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s, transform .2s;
+  }
+  .foot-social a:hover{border-color:var(--ember); transform:translateY(-2px);}
+  .foot-bottom{
+    margin-top:44px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    font-size:0.75rem;
+    color:rgba(253,248,239,0.4);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr; gap:60px;}
+    .stamp{justify-self:start;}
+    .ticket{margin-left:0;}
+    .about-grid{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .facts{grid-template-columns:repeat(3,1fr); gap:18px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px;}
+    section{padding:80px 0;}
+    .hero h1{font-size:clamp(2.6rem,13vw,3.6rem);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="dot">●</span>Santa Clara</div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Avis</a>
+      <a href="#contact">Horaires</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-line" href="tel:0144850888">Appeler</a>
+      <a class="btn btn-solid" href="https://www.google.com/maps/dir/?api=1&destination=55+Rue+Guy+M%C3%B4quet+75017+Paris" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero" style="padding-top:0;">
+    <div class="ember-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Pizzeria — 75017 Paris</div>
+        <h1>Santa<br><em>Clara.</em></h1>
+        <p class="lede">Pâte fermentée 48 heures, four à bois porté à 430°C, et une carte qui ne change pas parce qu'elle n'a pas besoin de changer. Rue Guy Môquet, depuis toujours.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#menu">Voir le menu</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=55+Rue+Guy+M%C3%B4quet+75017+Paris" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div>
+            <span class="rating-num">4.5</span>
+            <div class="rating-sub">75 avis Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stamp">
+        <div class="ticket">
+          <div class="ticket-head"><span>N° 55</span><span id="ticket-date"></span></div>
+          <div class="stamp-mark" id="statusStamp">…</div>
+          <div class="ticket-line"><span>Adresse</span><span>Guy Môquet</span></div>
+          <div class="ticket-line"><span>Arrond.</span><span>75017</span></div>
+          <div class="ticket-line"><span>Tél.</span><span>01 44 85 08 88</span></div>
+          <div class="ticket-foot">FOUR À BOIS · DEPUIS 1978</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span class="l"></span>Défiler</div>
+  </section>
+
+  <div class="tear"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0,26 L0,10 L20,18 L40,4 L60,16 L80,2 L100,14 L120,6 L140,20 L160,8 L180,16 L200,2 L220,18 L240,6 L260,14 L280,4 L300,20 L320,8 L340,16 L360,2 L380,18 L400,6 L420,14 L440,4 L460,20 L480,8 L500,16 L520,2 L540,18 L560,6 L580,14 L600,4 L620,20 L640,8 L660,16 L680,2 L700,18 L720,6 L740,14 L760,4 L780,20 L800,8 L820,16 L840,2 L860,18 L880,6 L900,14 L920,4 L940,20 L960,8 L980,16 L1000,2 L1020,18 L1040,6 L1060,14 L1080,4 L1100,20 L1120,8 L1140,16 L1160,2 L1180,18 L1200,10 L1200,26 Z" fill="#1b1512"/></svg></div>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-figure">
+        <svg class="oven-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 54 C12 30, 20 18, 32 18 C44 18, 52 30, 52 54" stroke="#e8a33d" stroke-width="2"/>
+          <ellipse cx="32" cy="54" rx="22" ry="4" stroke="#e8a33d" stroke-width="2"/>
+          <rect x="24" y="42" width="16" height="12" rx="2" stroke="#e8a33d" stroke-width="2"/>
+          <circle cx="32" cy="30" r="3" fill="#e8a33d"/>
+        </svg>
+        <span class="cap">Le four, allumé chaque matin à 10h</span>
+      </div>
+      <div class="about-copy">
+        <p>« On ne presse pas une pâte qui a besoin de temps. »</p>
+        <p>Santa Clara tient sa cuisine ouverte sur la salle depuis la fin des années 70 — un choix qui n'a pas changé, comme la recette. La pâte repose 48 heures avant de passer au four à bois, chauffé au feu vif jusqu'à 430°C, le temps qu'il faut pour qu'une Margherita cuise en 90 secondes, croûte soufflée et centre encore souple.</p>
+        <p>La farine vient de meunerie italienne, la mozzarella arrive fraîche trois fois par semaine, et les tomates San Marzano ne sont jamais remplacées, même quand elles coûtent plus cher. C'est un quartier qui aime ses habitudes, et une pizzeria qui a décidé de mériter les siennes.</p>
+        <div class="facts">
+          <div class="fact"><b>430°C</b><span>Four à bois</span></div>
+          <div class="fact"><b>48 h</b><span>Fermentation</span></div>
+          <div class="fact"><b>~47</b><span>Années rue Guy Môquet</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <div><div class="rule"></div><h2>La carte</h2></div>
+      </div>
+      <p class="menu-intro">Une quinzaine de pizzas, pas une de plus — chacune existe parce qu'elle a gagné sa place, pas parce qu'il fallait remplir la carte.</p>
+
+      <div class="menu-grid">
+        <div>
+          <div class="menu-item">
+            <div><div class="name">Margherita</div><div class="desc">Tomate San Marzano, fior di latte, basilic frais, huile d'olive</div><span class="menu-tag">Classique</span></div>
+            <div class="price">12€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Regina</div><div class="desc">Tomate, mozzarella, jambon blanc, champignons de Paris</div></div>
+            <div class="price">14€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Quattro Formaggi</div><div class="desc">Mozzarella, gorgonzola, parmesan, provolone, sans tomate</div></div>
+            <div class="price">15,50€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Diavola</div><div class="desc">Tomate, mozzarella, salami piquant calabrais, huile pimentée</div><span class="menu-tag">Épicée</span></div>
+            <div class="price">14,50€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Capricciosa</div><div class="desc">Tomate, mozzarella, artichauts, olives noires, jambon, champignons</div></div>
+            <div class="price">15€</div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div><div class="name">Boscaiola</div><div class="desc">Crème, mozzarella, champignons sauvages, lardons, persil</div></div>
+            <div class="price">15,50€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Bufala</div><div class="desc">Tomate, mozzarella di bufala DOP, roquette, copeaux de parmesan</div><span class="menu-tag">Signature</span></div>
+            <div class="price">16,50€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Parma</div><div class="desc">Mozzarella, jambon de Parme 18 mois, roquette, parmesan, huile</div></div>
+            <div class="price">17€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Vegetariana</div><div class="desc">Tomate, mozzarella, courgettes, aubergines grillées, poivrons</div><span class="menu-tag">Végé</span></div>
+            <div class="price">14€</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="name">Nduja</div><div class="desc">Tomate, mozzarella, nduja calabraise, oignons rouges confits</div><span class="menu-tag">Épicée</span></div>
+            <div class="price">16€</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <div><div class="rule"></div><h2>Ce qu'on en dit</h2></div>
+      </div>
+      <div class="reviews-top">
+        <div class="big-rating">4.5</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="rating-sub">Basé sur 75 avis Google</div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>La Bufala est devenue un rituel du vendredi soir dans la famille. La pâte a ce moelleux qu'on ne trouve pas ailleurs dans le quartier.</p>
+          <div class="review-who"><span>Camille R.</span><span>Habituée</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Petite salle, service rapide, four visible depuis la table. On sent que rien n'est fait à l'avance — chaque pizza sort juste pour vous.</p>
+          <div class="review-who"><span>Karim B.</span><span>Nouveau client</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>La Nduja mérite le déplacement à elle seule. Un peu bruyant le samedi soir, mais c'est le prix d'une adresse qui ne désemplit pas.</p>
+          <div class="review-who"><span>Élodie M.</span><span>Voisine du 17e</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS / CONTACT ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <div><div class="rule"></div><h2>Horaires & accès</h2></div>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <table class="hours" id="hoursTable">
+            <tbody>
+              <tr data-day="1"><td>Lundi</td><td>12h–14h30 · 19h–23h</td></tr>
+              <tr data-day="2"><td>Mardi</td><td>12h–14h30 · 19h–23h</td></tr>
+              <tr data-day="3"><td>Mercredi</td><td>12h–14h30 · 19h–23h</td></tr>
+              <tr data-day="4"><td>Jeudi</td><td>12h–14h30 · 19h–23h</td></tr>
+              <tr data-day="5"><td>Vendredi</td><td>12h–14h30 · 19h30–23h30</td></tr>
+              <tr data-day="6"><td>Samedi</td><td>12h–14h30 · 19h30–23h30</td></tr>
+              <tr data-day="0" class="closed"><td>Dimanche</td><td>Fermé</td></tr>
+            </tbody>
+          </table>
+          <div class="status-line">
+            <span class="pulse" id="pulseDot"></span>
+            <span id="statusText">Vérification des horaires…</span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=55+Rue+Guy+M%C3%B4quet,+75017+Paris&output=embed">
+          </iframe>
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="ic">📍</span>
+              <div><span class="lbl">Adresse</span><a href="https://www.google.com/maps/dir/?api=1&destination=55+Rue+Guy+M%C3%B4quet+75017+Paris" target="_blank" rel="noopener">55 Rue Guy Môquet, 75017 Paris</a></div>
+            </div>
+            <div class="contact-row">
+              <span class="ic">☎</span>
+              <div><span class="lbl">Téléphone</span><a href="tel:0144850888">01 44 85 08 88</a></div>
+            </div>
+            <div class="contact-row">
+              <span class="ic">★</span>
+              <div><span class="lbl">Note</span><span class="val">4.5 / 5 — 75 avis</span></div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-solid" href="tel:0144850888" style="flex:1; justify-content:center;">Appeler</a>
+            <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=55+Rue+Guy+M%C3%B4quet+75017+Paris" target="_blank" rel="noopener" style="flex:1; justify-content:center;">Itinéraire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Santa Clara</div>
+        <p class="foot-copy">55 Rue Guy Môquet, 75017 Paris. Pizzeria au feu de bois depuis la fin des années 70.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#about">À propos</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Avis</a>
+        <a href="#contact">Horaires</a>
+      </div>
+      <div class="foot-social" aria-label="Réseaux sociaux">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Santa Clara — Tous droits réservés</span>
+      <span>Mentions légales · Confidentialité</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hours data: [openStartMin, openEndMin, dinnerStartMin, dinnerEndMin] or null for closed
+  const schedule = {
+    0: null, // dimanche
+    1: [720, 870, 1140, 1380],
+    2: [720, 870, 1140, 1380],
+    3: [720, 870, 1140, 1380],
+    4: [720, 870, 1140, 1380],
+    5: [720, 870, 1170, 1410],
+    6: [720, 870, 1170, 1410],
+  };
+
+  function isOpenNow(){
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours()*60 + now.getMinutes();
+    const s = schedule[day];
+    if(!s) return false;
+    return (mins >= s[0] && mins <= s[1]) || (mins >= s[2] && mins <= s[3]);
+  }
+
+  function updateStatus(){
+    const open = isOpenNow();
+    const stamp = document.getElementById('statusStamp');
+    const statusText = document.getElementById('statusText');
+    const dot = document.getElementById('pulseDot');
+
+    if(open){
+      stamp.textContent = 'Aperto';
+      stamp.classList.remove('closed');
+      statusText.textContent = 'Ouvert actuellement';
+      dot.classList.remove('off');
+    } else {
+      stamp.textContent = 'Chiuso';
+      stamp.classList.add('closed');
+      statusText.textContent = 'Fermé actuellement';
+      dot.classList.add('off');
+    }
+
+    const today = new Date().getDay();
+    document.querySelectorAll('#hoursTable tr').forEach(tr=>{
+      tr.classList.toggle('today', parseInt(tr.dataset.day) === today);
+    });
+
+    document.getElementById('ticket-date').textContent =
+      new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' });
+  }
+
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  // mobile burger toggle
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', ()=>{
+    const shown = navLinks.style.display === 'flex';
+    navLinks.style.cssText = shown ? '' : 'display:flex; position:fixed; top:64px; left:0; right:0; background:#1b1512; flex-direction:column; padding:24px 28px; gap:18px; border-bottom:1px solid rgba(244,236,216,0.14);';
+  });
+</script>
+
+</body>
+</html>
